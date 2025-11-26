@@ -1,0 +1,336 @@
+/**
+ * Game Info Page Shared Styles
+ * Common styles for all game information/rules pages
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('../../../Images/main_bg.png') no-repeat;
+    background-size: cover;
+    background-position: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 80px;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.title1 {
+    font-size: 1.8em;
+    color: white;
+    user-select: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.about a {
+    position: relative;
+    font-size: 1.1rem;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 40px;
+    transition: color 0.3s ease;
+}
+
+.about a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 3px;
+    background: #03a9f4;
+    border-radius: 5px;
+    transform: scaleX(0);
+    transition: transform 0.5s;
+}
+
+.about a:hover {
+    color: #03a9f4;
+}
+
+.about a:hover::after {
+    transform: scaleX(1);
+}
+
+/* Main Content Container */
+.game-info-container {
+    max-width: 900px;
+    width: 90%;
+    margin: 40px auto;
+    padding: 40px;
+    background: rgba(31, 31, 31, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(3, 169, 244, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+/* Game Header Section */
+.game-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.game-header img {
+    width: 120px;
+    height: 120px;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 0 20px rgba(3, 169, 244, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.game-header img:hover {
+    transform: scale(1.05);
+}
+
+.game-header-info h1 {
+    font-size: 2.5em;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.game-header-info p {
+    color: #9e9e9e;
+    font-size: 1.1em;
+}
+
+/* Rules Section */
+.rules-section {
+    margin-bottom: 30px;
+}
+
+.rules-section h2 {
+    color: white;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rules-section h2::before {
+    content: '📋';
+}
+
+.rules-list {
+    list-style: none;
+    padding: 0;
+}
+
+.rules-list li {
+    color: #b0b0b0;
+    font-size: 1.1em;
+    padding: 12px 0;
+    padding-left: 30px;
+    position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rules-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #4caf50;
+    font-weight: bold;
+}
+
+.rules-list li:last-child {
+    border-bottom: none;
+}
+
+/* Legacy rule class support */
+.rule {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 40px;
+    max-width: 800px;
+    width: 90%;
+    background: rgba(31, 31, 31, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(3, 169, 244, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.rule img {
+    width: 130px;
+    height: 130px;
+    border-radius: 16px;
+    border: 3px solid #03a9f4;
+    padding: 5px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.rule img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(3, 169, 244, 0.5);
+}
+
+.rules {
+    color: white;
+    text-align: left;
+    width: 100%;
+}
+
+.rules h1 {
+    color: white;
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.rules ul {
+    list-style: none;
+    padding: 0;
+}
+
+.rules li {
+    color: #b0b0b0;
+    font-size: 1.1em;
+    padding: 12px 0;
+    padding-left: 25px;
+    position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rules li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #03a9f4;
+    font-size: 1.5em;
+    line-height: 1;
+}
+
+.rules h3 {
+    color: #03a9f4;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.Play,
+.btn-play {
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #03a9f4 0%, #0288d1 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.Play:hover,
+.btn-play:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(3, 169, 244, 0.4);
+}
+
+.btn-back {
+    padding: 15px 40px;
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .title1 {
+        font-size: 1.4em;
+    }
+    
+    .about a {
+        margin-left: 20px;
+        font-size: 1rem;
+    }
+    
+    body {
+        padding-top: 120px;
+    }
+    
+    .rule {
+        padding: 25px;
+    }
+    
+    .game-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .game-header-info h1 {
+        font-size: 1.8em;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .Play,
+    .btn-play,
+    .btn-back {
+        width: 100%;
+        justify-content: center;
+    }
+}

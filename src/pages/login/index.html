@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Platform - Login</title>
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="../../../public/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../public/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../public/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../../public/apple-touch-icon.png">
+    <link rel="manifest" href="../../../public/site.webmanifest">
+    
+    <link rel="stylesheet" href="../../shared/styles/global.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <header class="header">
+        <h2 class="header__logo">GAMING PLATFORM</h2>
+        <nav class="header__nav">
+            <button class="logine btn btn-outline">Login</button>
+            <h3 class="welcome-text">Welcome to our Gaming Zone!<br>Please login to enjoy games.</h3>
+        </nav>
+    </header>
+
+    <div class="form">
+        <span class="close_icon"><ion-icon name="close-outline"></ion-icon></span>
+        
+        <!-- Login Box -->
+        <div class="box">
+            <h2>Login</h2>
+            <form action="#">
+                <div class="input_box">
+                    <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+                    <input type="email" placeholder="email" id="loginEmail" required>
+                    <label>Email</label>
+                </div>
+                <div class="input_box">
+                    <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+                    <input type="password" placeholder="password" id="loginPassword" required>
+                    <label>Password</label>
+                </div>
+                <div class="remember">
+                    <label><input type="checkbox">Remember Me</label>
+                    <a href="#" id="reset">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn" id="submitLogin">Login</button>
+                <div class="sign_in">
+                    <p>Don't have an Account? <a href="#" class="register">Register</a></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Forgot Password Modal -->
+        <div class="forgot-password-modal" id="forgotPasswordModal">
+            <div class="forgot-password-box">
+                <span class="close-modal" id="closeForgotModal">&times;</span>
+                <h2>Reset Password</h2>
+                <p>Enter your email address and we'll send you a link to reset your password.</p>
+                <div class="input_box">
+                    <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+                    <input type="email" placeholder="email" id="resetEmail" required>
+                    <label>Email</label>
+                </div>
+                <button type="button" class="btn" id="sendResetLink">Send Reset Link</button>
+                <p id="resetMessage" style="display:none; margin-top:10px; color:green;"></p>
+            </div>
+        </div>
+
+        <!-- Registration Box -->
+        <div class="regist">
+            <h2>Registration</h2>
+            <form action="#">
+                <div class="input_box">
+                    <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
+                    <input type="text" id="registerUsername" placeholder="username" required>
+                    <label>Username</label>
+                </div>
+                <div class="input_box">
+                    <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+                    <input type="email" id="registerEmail" placeholder="email" required>
+                    <label>Email</label>
+                </div>
+                <div class="input_box">
+                    <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+                    <input type="password" id="registerPassword" placeholder="password" required>
+                    <label>Password</label>
+                </div>
+                <div class="remember">
+                    <label><input type="checkbox">I agree to the terms</label>
+                </div>
+                <button type="submit" class="btn" id="submitRegister">Register</button>
+                <div class="sign_in">
+                    <p>Already have an Account? <a href="#" class="logine1">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="login.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

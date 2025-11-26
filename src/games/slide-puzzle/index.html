@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide Puzzle - Gaming Platform</title>
+  
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="../../../public/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../public/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../../public/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../public/apple-touch-icon.png">
+  <link rel="manifest" href="../../../public/site.webmanifest">
+  
+  <link rel="stylesheet" href="slide-puzzle.css">
+  <script src="slide-puzzle.js" defer></script>
+</head>
+<body>
+  <h1>Oggy Slide Puzzle Game</h1>
+
+  <div class="container">
+    <!-- Puzzle board -->
+    <div id="board"></div>
+
+    <!-- Solution preview -->
+    <div id="solution-box">
+      <h3>Solution</h3>
+      <img id="solution" src="images/solution img.png" alt="Solution image">
+    </div>
+  </div>
+
+  <h2>Turns: <span id="turns">0</span></h2>
+
+  <!-- Buttons -->
+  <div class="buttons">
+    <button onclick="shuffleBoard()">Shuffle</button>
+    <button onclick="resetBoard()">Reset</button>
+    <a href="../../pages/game-info/slidepuzzleinfo.html">    
+      <button>Exit</button>
+    </a>  
+  </div>
+</body>
+</html>

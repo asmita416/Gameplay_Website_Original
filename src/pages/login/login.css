@@ -1,0 +1,363 @@
+/**
+ * Login Page Styles
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('../../../Images/main_bg.png') no-repeat;
+    background-size: cover;
+    background-position: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.header__logo {
+    font-size: 1.8em;
+    color: white;
+    user-select: none;
+    letter-spacing: 2px;
+}
+
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header__nav .logine {
+    width: 130px;
+    height: 45px;
+    background: transparent;
+    border: 2px solid white;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.header__nav .logine:hover {
+    background: white;
+    color: black;
+}
+
+.welcome-text {
+    color: white;
+    font-size: 0.9rem;
+    text-align: right;
+    line-height: 1.4;
+    opacity: 0.9;
+}
+
+/* Form Container */
+.form {
+    color: white;
+    position: relative;
+    width: 400px;
+    height: 440px;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 30px rgba(3, 169, 244, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transform: scale(0);
+    transition: transform 0.5s ease, height 0.2s ease;
+}
+
+.form.active_logine {
+    transform: scale(1);
+}
+
+.form.active {
+    height: 520px;
+}
+
+/* Close Icon */
+.form .close_icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45px;
+    height: 45px;
+    border: solid rgba(255, 255, 255, 0.5);
+    font-size: 2em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom-left-radius: 20px;
+    cursor: pointer;
+    z-index: 1;
+    transition: background 0.3s ease;
+}
+
+.form .close_icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Login Box */
+.form .box {
+    width: 100%;
+    padding: 40px;
+    transform: translateX(0);
+    transition: transform 0.18s ease;
+}
+
+.form.active .box {
+    transition: none;
+    transform: translateX(-400px);
+}
+
+/* Registration Box */
+.form .regist {
+    position: absolute;
+    width: 100%;
+    padding: 40px;
+    transition: none;
+    transform: translateX(400px);
+}
+
+.form.active .regist {
+    transition: transform 0.18s ease;
+    transform: translateX(0);
+}
+
+/* Form Titles */
+.box h2,
+.regist h2 {
+    font-size: 2em;
+    color: white;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Input Boxes */
+.input_box {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    margin: 30px 0;
+}
+
+.input_box label {
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: 1em;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    pointer-events: none;
+    transition: 0.5s;
+}
+
+.input_box input:focus ~ label,
+.input_box input:valid ~ label {
+    top: -5px;
+    font-size: 0.85em;
+    color: #03a9f4;
+}
+
+.input_box input {
+    height: 100%;
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 1em;
+    font-weight: 600;
+    padding: 0 35px 0 5px;
+}
+
+.input_box .icon {
+    position: absolute;
+    right: 8px;
+    font-size: 1.2em;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 57px;
+}
+
+/* Remember Me / Forgot Password */
+.remember {
+    font-size: 0.9em;
+    font-weight: 500;
+    margin: -15px 0 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.remember label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.remember label input {
+    accent-color: #03a9f4;
+}
+
+.remember a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.remember a:hover {
+    color: #03a9f4;
+    text-decoration: underline;
+}
+
+/* Submit Button */
+.form .btn {
+    width: 100%;
+    height: 45px;
+    background: #03a9f4;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.form .btn:hover {
+    background: #0288d1;
+    box-shadow: 0 0 20px rgba(3, 169, 244, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Sign In Link */
+.sign_in {
+    font-size: 0.9em;
+    color: white;
+    text-align: center;
+    font-weight: 500;
+    margin: 25px 0 10px;
+}
+
+.sign_in p a {
+    color: #03a9f4;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.sign_in p a:hover {
+    text-decoration: underline;
+}
+
+/* Forgot Password Modal */
+.forgot-password-modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+}
+
+.forgot-password-modal.show {
+    display: flex;
+}
+
+.forgot-password-box {
+    background: #1f1f1f;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(3, 169, 244, 0.3);
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    color: white;
+}
+
+.forgot-password-box h2 {
+    margin-bottom: 10px;
+    color: white;
+}
+
+.forgot-password-box > p {
+    color: #9e9e9e;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.close-modal {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #9e9e9e;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .header__logo {
+        font-size: 1.4em;
+    }
+    
+    .header__nav {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .welcome-text {
+        display: none;
+    }
+    
+    .form {
+        width: 90%;
+        max-width: 380px;
+    }
+    
+    .box,
+    .regist {
+        padding: 30px 20px;
+    }
+}

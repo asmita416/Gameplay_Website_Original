@@ -1,0 +1,209 @@
+/**
+ * Home Page Styles - Gaming Platform
+ * Mountain theme design
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: url('../../../Images/main_bg.png') no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ========== Header ========== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.title1 {
+    font-size: 2em;
+    color: white;
+    user-select: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.about {
+    display: flex;
+    align-items: center;
+}
+
+.about a {
+    position: relative;
+    font-size: 1.1rem;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 40px;
+    transition: color 0.3s ease;
+}
+
+.about a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 3px;
+    background: white;
+    border-radius: 5px;
+    transform: scaleX(0);
+    transition: transform 0.5s;
+}
+
+.about a:hover::after {
+    transform: scaleX(1);
+}
+
+/* ========== Main Content ========== */
+
+.main-content {
+    padding-top: 100px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ========== Game Grid ========== */
+
+.game-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px;
+    max-width: 1400px;
+}
+
+/* ========== Game Card ========== */
+
+.game-card {
+    width: 150px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.game-card:hover {
+    transform: scale(1.1);
+}
+
+.game-card__link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.game-card__image-wrapper {
+    width: 150px;
+    height: 150px;
+    background: #1a1a2e;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: box-shadow 0.3s ease;
+}
+
+.game-card:hover .game-card__image-wrapper {
+    box-shadow: 0 0 25px rgba(3, 169, 244, 0.5);
+}
+
+.game-card__image {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.game-card__title {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ========== Responsive Design ========== */
+
+@media (max-width: 1200px) {
+    .game-grid {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+    }
+    
+    .title1 {
+        font-size: 1.4em;
+    }
+    
+    .game-grid {
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .game-card {
+        width: 120px;
+    }
+    
+    .game-card__image-wrapper {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .game-card__image {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .game-card__title {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .game-card {
+        width: 100px;
+    }
+    
+    .game-card__image-wrapper {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .game-card__image {
+        width: 80px;
+        height: 80px;
+    }
+}
